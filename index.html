@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tokamak Plasma Visualizer</title>
+    <link rel="stylesheet" href="./src/base.css" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="header container">
+      <h1 class="header__title">Tokamak Plasma Visualizer</h1>
+      <p class="header__subtitle">
+        Charged particles spiraling around helical magnetic field lines inside a toroidal chamber.
+      </p>
+    </header>
+
+    <main class="container main-grid">
+      <section class="panel controls-panel">
+        <form class="form" id="controls">
+          <div class="control-group">
+            <h3 class="control-group__label">Chamber</h3>
+            <div class="control">
+              <div class="control__row">
+                <span class="control__label">Geometry</span>
+                <span class="control__value" id="geomValue">Torus</span>
+              </div>
+              <div class="row" style="margin-top: 6px;">
+                <button class="btn btn--secondary" type="button" id="geomTorus" data-active="true">Torus</button>
+                <button class="btn btn--secondary" type="button" id="geomCylinder">Cylinder</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="control-group__label">Magnetic field</h3>
+
+            <div class="control">
+              <div class="control__row">
+                <label class="control__label" for="qSlider">Safety factor q</label>
+                <span class="control__value" id="qValue">2.00</span>
+              </div>
+              <input id="qSlider" type="range" min="0" max="8" step="0.05" value="2" />
+            </div>
+
+            <div class="control">
+              <div class="control__row">
+                <label class="control__label" for="bSlider">Field strength B₀</label>
+                <span class="control__value" id="bValue">1.00</span>
+              </div>
+              <input id="bSlider" type="range" min="0" max="3" step="0.05" value="1" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="control-group__label">Particles</h3>
+
+            <div class="control">
+              <div class="control__row">
+                <label class="control__label" for="nSlider">Target N</label>
+                <span class="control__value" id="nValue">100</span>
+              </div>
+              <input id="nSlider" type="range" min="0" max="500" step="1" value="100" />
+            </div>
+
+            <div class="control">
+              <div class="control__row">
+                <span class="control__label">Alive</span>
+                <span class="control__value" id="aliveValue">100</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="control-group__label">Time</h3>
+            <div class="control">
+              <div class="control__row">
+                <label class="control__label" for="speedSlider">Simulation speed</label>
+                <span class="control__value" id="speedValue">1.00×</span>
+              </div>
+              <input id="speedSlider" type="range" min="0.1" max="20" step="0.1" value="1" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h3 class="control-group__label">Display</h3>
+
+            <div class="control">
+              <label class="control__row" style="cursor: pointer;">
+                <span class="control__label">Show field lines</span>
+                <input id="showLines" type="checkbox" checked />
+              </label>
+            </div>
+          </div>
+
+          <div class="row mt-2">
+            <button class="btn btn--primary" type="button" id="playBtn">Pause</button>
+            <button class="btn btn--secondary" type="button" id="respawnBtn">Respawn</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="views-grid">
+        <div class="viz panel view-3d">
+          <h2 class="panel__title">3D view</h2>
+          <div id="view3d" class="canvas-host"></div>
+        </div>
+
+        <div class="viz panel view-top">
+          <h2 class="panel__title" id="topTitle">Top view</h2>
+          <canvas id="viewTop"></canvas>
+        </div>
+
+        <div class="viz panel view-poloidal">
+          <h2 class="panel__title" id="poloidalTitle">Poloidal slice (φ = 0)</h2>
+          <canvas id="viewPoloidal"></canvas>
+          <p class="legend" id="poloidalLegend">Color = |B|. Inboard side (left) is stronger.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">Outreach demo · static helical field, Boris pusher</footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
